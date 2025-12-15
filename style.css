@@ -1,0 +1,526 @@
+:root {
+  /* Skema Warna HSI Berbagi */
+  --hsi-blue: #1a3c6b;
+  --hsi-orange: #ff8c00;
+  --max-mobile-width: 500px;
+  --background-grey: #f4f7f6;
+  --border-color: #eee;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--background-grey);
+  color: #333;
+}
+
+/* WRAPPER UTAMA */
+.main-wrapper {
+  width: 100%;
+  max-width: var(--max-mobile-width);
+  margin: 0 auto;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+  background-color: #fff;
+  min-height: 100vh;
+}
+
+/* Transisi dan Interaksi Umum */
+.clickable {
+  transition: background-color 0.15s ease-out;
+}
+.clickable:active {
+  background-color: #f0f0f0;
+}
+.arrow-icon {
+  transition: transform 0.3s ease-in-out;
+}
+.arrow-icon.rotated {
+  transform: rotate(180deg);
+}
+
+/* HEADER */
+.mobile-header {
+  background-color: #fff;
+  padding: 15px 15px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.header-content {
+  display: flex;
+  align-items: center;
+}
+.back-icon,
+.menu-icon {
+  font-size: 1.2em;
+  color: var(--hsi-blue);
+  padding: 5px;
+  cursor: pointer;
+}
+.back-icon {
+  margin-right: 15px;
+}
+.menu-icon {
+  margin-left: auto;
+}
+.header-title {
+  margin: 0;
+  font-size: 1em;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* MAIN CONTENT & Cards */
+main {
+  padding-bottom: 90px;
+}
+.card-section,
+.info-card,
+.donor-comments-section {
+  background-color: #fff;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+.donor-comments-section {
+  padding-top: 5px;
+  padding-bottom: 20px;
+}
+.video-box {
+  width: 100%;
+  height: 220px;
+  background-color: #000;
+  position: relative;
+}
+.video-box::after {
+  content: "\f026";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  color: white;
+  font-size: 1.2em;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 5px 8px;
+  border-radius: 50%;
+}
+.collected-amount {
+  font-size: 1.4em;
+  font-weight: bold;
+  color: var(--hsi-orange);
+  margin: 5px 0 0 0;
+}
+.target-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9em;
+  color: #777;
+  margin: 5px 0 15px 0;
+}
+.progress-bar {
+  background-color: #eee;
+  border-radius: 5px;
+  height: 6px;
+  margin-bottom: 15px;
+  overflow: hidden;
+}
+.progress {
+  background-color: var(--hsi-orange);
+  height: 100%;
+  transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.stats-bar {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-color);
+}
+.stat p {
+  color: var(--hsi-blue);
+  margin: 0;
+  font-size: 1.1em;
+}
+.stat span {
+  font-size: 0.75em;
+  color: #777;
+}
+
+/* Funder Detail */
+.funder-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+.org-logo {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background-color: #ccc;
+}
+.org-name {
+  margin: 0;
+  font-weight: bold;
+  font-size: 0.95em;
+}
+.verified-icon {
+  color: var(--hsi-orange);
+  font-size: 0.8em;
+  margin-left: 4px;
+}
+
+/* --- ACCORDION STYLING --- */
+.accordion-item {
+  border-top: 1px solid var(--border-color);
+  padding-top: 5px;
+}
+.info-card .accordion-item:first-child {
+  border-top: none;
+}
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+.accordion-header h3,
+.accordion-header p {
+  margin: 0;
+  font-size: 0.95em;
+}
+.accordion-header .total-donors {
+  color: var(--hsi-orange);
+  font-weight: bold;
+}
+/* Konten yang disembunyikan */
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease-out;
+  padding-bottom: 0;
+  color: #555;
+  font-size: 0.9em;
+}
+.accordion-content.expanded {
+  padding-bottom: 15px;
+}
+.detail-list {
+  list-style: disc;
+  padding-left: 20px;
+  margin-top: 10px;
+}
+.update-date {
+  font-size: 0.85em;
+  color: #333;
+  margin: 5px 0;
+}
+.small-cta-button {
+  background-color: var(--hsi-orange);
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  font-size: 0.85em;
+  margin-top: 10px;
+  cursor: pointer;
+}
+.load-more-text {
+  font-size: 0.9em;
+  color: var(--hsi-blue);
+  font-weight: bold;
+  text-align: center;
+  margin: 10px 0 0 0;
+  cursor: pointer;
+}
+
+/* Donatur dan Komentar */
+.donation-entry {
+  display: flex;
+  gap: 15px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.donor-avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background-color: #eee;
+  flex-shrink: 0;
+}
+.donation-amount {
+  font-size: 0.9em;
+  font-weight: bold;
+  color: var(--hsi-blue);
+  margin-top: 2px;
+}
+.donation-time {
+  font-size: 0.75em;
+  color: #aaa;
+  margin-top: 2px;
+}
+
+.comment-entry {
+  display: flex;
+  gap: 15px;
+  background: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 10px;
+}
+.comment-time {
+  font-weight: normal;
+  color: #999;
+  font-size: 0.85em;
+  margin-left: 10px;
+}
+.comment-text {
+  font-size: 0.9em;
+  line-height: 1.4;
+  margin: 5px 0;
+}
+.comment-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 10px;
+  font-size: 0.85em;
+}
+.amin-count {
+  color: #777;
+  margin-right: auto;
+}
+.comment-actions button {
+  background: none;
+  border: none;
+  color: #777;
+  cursor: pointer;
+  font-size: 0.85em;
+  padding: 5px;
+  transition: color 0.2s, transform 0.1s;
+}
+.amin-button.active {
+  color: var(--hsi-orange);
+}
+
+/* FOOTER STICKY & MODAL STYLING (tetap) */
+.sticky-footer-bar {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  max-width: var(--max-mobile-width);
+  background-color: #fff;
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 500;
+}
+.share-button {
+  background-color: #fff;
+  color: var(--hsi-blue);
+  border: 1px solid var(--hsi-blue);
+  padding: 12px 15px;
+  border-radius: 6px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  flex: 1;
+}
+.donate-button-fixed {
+  background-color: var(--hsi-blue);
+  color: white;
+  border: none;
+  padding: 12px 15px;
+  border-radius: 6px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  flex: 2;
+  box-shadow: 0 4px 10px rgba(26, 60, 107, 0.3);
+}
+.donate-button-fixed:hover,
+.share-button:hover {
+  opacity: 0.9;
+}
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Gunakan background yang lebih fokus dengan opacity tinggi */
+  background: rgba(0, 0, 0, 0.75);
+
+  /* Gunakan backdrop-filter untuk efek blur modern (jika didukung browser) */
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+
+  display: none;
+  justify-content: center;
+  align-items: flex-end; /* Selalu muncul dari bawah */
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.modal-overlay.active {
+  display: flex;
+  opacity: 1;
+}
+
+.modal-content {
+  background: white;
+  width: 100%;
+  max-width: var(--max-mobile-width);
+  padding: 30px 20px 20px 20px; /* Padding lebih besar di atas untuk judul */
+
+  /* Sudut membulat yang lebih lembut */
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+
+  /* Tambahkan shadow untuk efek 'elevation' */
+  box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.3);
+
+  /* Animasi masuk dari bawah */
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-overlay.active .modal-content {
+  transform: translateY(0);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+}
+
+.modal-header h3 {
+  font-size: 1.25em;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.8em; /* Ukuran silang lebih besar */
+  cursor: pointer;
+  color: #999;
+  padding: 5px;
+  transition: color 0.2s;
+}
+.modal-close:hover {
+  color: #555;
+}
+
+/* Form Input Styling */
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.9em;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 5px;
+}
+
+.input-group input,
+.input-group textarea {
+  border: 1px solid #ddd;
+  border-radius: 8px; /* Sudut membulat pada input */
+  padding: 12px;
+  width: 100%;
+  font-size: 1em;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-group input:focus,
+.input-group textarea:focus {
+  border-color: var(--hsi-blue); /* Biru HSIB saat fokus */
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(26, 60, 107, 0.1);
+}
+
+/* Tombol Preset */
+.modal-preset-amounts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px; /* Jarak antara tombol */
+  margin-bottom: 30px;
+}
+
+.modal-preset-amounts button {
+  background-color: #f5f5f5; /* Background abu-abu muda */
+  color: var(--hsi-blue);
+  border: 1px solid #e0e0e0;
+  padding: 10px 15px;
+  border-radius: 20px; /* Tampilan Pill/Capsule */
+  font-weight: 600;
+  flex-grow: 1;
+  min-width: unset;
+  width: calc(33.33% - 6px); /* Memastikan 3 kolom dengan rapi */
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modal-preset-amounts button:hover {
+  background-color: #eee;
+}
+
+.modal-preset-amounts button.selected {
+  background-color: var(--hsi-orange); /* Oranye HSIB saat terpilih */
+  color: white;
+  border-color: var(--hsi-orange);
+  box-shadow: 0 3px 8px rgba(255, 140, 0, 0.3); /* Shadow lebih tebal */
+  transform: translateY(-2px);
+}
+
+/* Tombol Submit Utama */
+.modal-donate-button {
+  width: 100%;
+  padding: 18px; /* Padding lebih besar */
+  background-color: var(--hsi-orange);
+  color: white;
+  border: none;
+  border-radius: 10px; /* Sudut membulat yang kuat */
+  font-size: 1.2em;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(255, 140, 0, 0.4); /* Shadow untuk efek lift */
+  transition: all 0.2s;
+}
+.modal-donate-button:hover {
+  background-color: #e57e00; /* Sedikit lebih gelap saat hover */
+  box-shadow: 0 3px 10px rgba(255, 140, 0, 0.5);
+  transform: translateY(-1px);
+}
+
+.note {
+  font-size: 0.85em;
+  color: #999;
+  text-align: center;
+  margin-top: 20px;
+}

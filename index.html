@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      URGENT! Bantu Korban Banjir Sumatra & Aceh Bangkit - HSI Berbagi
+    </title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="main-wrapper">
+      <header class="mobile-header">
+        <div class="header-content">
+          <i class="fas fa-arrow-left back-icon"></i>
+          <h1 class="header-title">
+            URGENT! Bantu Korban Banjir Sumatra & Aceh Bangkit
+          </h1>
+          <i class="fas fa-ellipsis-v menu-icon"></i>
+        </div>
+      </header>
+
+      <main>
+        <section class="media-and-summary">
+          <div class="media-placeholder">
+            <div class="video-box"></div>
+          </div>
+
+          <div class="campaign-summary card-section">
+            <h2>URGENT! Bantu Korban Banjir Sumatra & Aceh Bangkit</h2>
+
+            <p class="collected-amount" id="collectedAmount"></p>
+            <p class="target-info">
+              Terkumpul dari <span id="targetAmount"></span>
+              <span class="time-left" id="timeLeft"></span>
+            </p>
+
+            <div class="progress-bar">
+              <div class="progress" id="progressBar" style="width: 0%"></div>
+            </div>
+
+            <div class="stats-bar">
+              <div class="stat">
+                <i class="fas fa-heart"></i>
+                <p id="totalDonations"></p>
+                <span>Donasi</span>
+              </div>
+              <div class="stat">
+                <i class="fas fa-newspaper"></i>
+                <p id="totalUpdates"></p>
+                <span>Kabar Terbaru</span>
+              </div>
+              <div class="stat">
+                <i class="fas fa-search-dollar"></i>
+                <p id="totalDisbursements"></p>
+                <span>Pencairan Dana</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="info-card">
+          <h3>Informasi Penggalangan Dana</h3>
+          <div class="funder-detail">
+            <p class="label">Penggalang Dana</p>
+            <div class="funder-identity">
+              <img
+                src="img/logo HSIB w_ stroke.png"
+                alt="Logo HSI"
+                class="org-logo"
+              />
+              <div>
+                <p class="org-name">
+                  HSI BERBAGI
+                  <i class="fas fa-check-circle verified-icon"></i>
+                </p>
+                <span class="verification-status">Identitas terverifikasi</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" data-id="dana">
+            <div class="accordion-header clickable">
+              <p>Rincian penggunaan dana</p>
+              <i class="fas fa-chevron-down arrow-icon"></i>
+            </div>
+            <div class="accordion-content">
+              <ul class="detail-list" id="expenseList"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="info-card story-section">
+          <div class="accordion-item" data-id="story">
+            <div class="accordion-header clickable">
+              <h3>Cerita Penggalangan Dana</h3>
+              <i class="fas fa-chevron-down arrow-icon"></i>
+            </div>
+            <div class="accordion-content">
+              <p class="date">28 Nov 2025</p>
+              <h4 class="story-title">
+                BANJIR BANDANG LUMPUHKAN RIBUAN RUMAH...
+              </h4>
+              <p>
+                Banjir dan longsor yang terjadi di wilayah Aceh dan Sumatra
+                melumpuhkan segala aktivitas jalur darat. Curah hujan yang
+                ekstrem mengakibatkan debit air sungai meluap drastis.
+                Akibatnya, lebih dari 5.000 rumah terendam dan puluhan ribu
+                orang mengungsi.
+              </p>
+              <p>
+                Kebutuhan mendesak saat ini meliputi makanan siap saji, air
+                bersih, selimut, dan obat-obatan untuk mencegah penyakit kulit.
+                Kami mengajak Orang Baik untuk berdonasi...
+              </p>
+              <p class="read-more">Ringkas cerita</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="info-card nav-menu-card">
+          <div class="accordion-item" data-id="kabar">
+            <div class="accordion-header clickable">
+              <p>Kabar Terbaru</p>
+              <i class="fas fa-chevron-down arrow-icon"></i>
+            </div>
+            <div class="accordion-content" id="updateContent"></div>
+          </div>
+
+          <div class="accordion-item" data-id="cair">
+            <div class="accordion-header clickable">
+              <p>Pencairan Dana</p>
+              <i class="fas fa-chevron-down arrow-icon"></i>
+            </div>
+            <div class="accordion-content">
+              <p id="disbursementStatus"></p>
+            </div>
+          </div>
+
+          <div class="accordion-item" data-id="fundraiser">
+            <div class="accordion-header clickable last-item">
+              <p>Fundraiser</p>
+              <i class="fas fa-chevron-down arrow-icon"></i>
+            </div>
+            <div class="accordion-content">
+              <p id="fundraiserStatus"></p>
+              <button class="small-cta-button">Daftar Fundraiser</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="info-card donor-list-section">
+          <div class="accordion-item" data-id="donatur">
+            <div class="accordion-header clickable">
+              <h3>Donasi</h3>
+              <p class="total-donors" id="donorCountHeader"></p>
+              <i class="fas fa-chevron-down arrow-icon"></i>
+            </div>
+            <div class="accordion-content" id="donorListContent">
+              <p class="load-more-text">Lihat donasi lainnya...</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="donor-comments-section">
+          <div class="comment-entry">
+            <img
+              src="placeholder_avatar.png"
+              alt="Orang Baik"
+              class="donor-avatar"
+            />
+            <div class="comment-details">
+              <p class="donor-name">
+                Orang Baik <span class="comment-time">9 jam yang lalu</span>
+              </p>
+              <p class="comment-text">Semoga bencana cepat mereda Aamiin</p>
+              <div class="comment-actions">
+                <span
+                  class="amin-count"
+                  data-count="10"
+                  id="initialAminCount"
+                ></span>
+                <button class="amin-button">
+                  <i class="fas fa-heart"></i> Aamiin
+                </button>
+                <button class="share-comment-button">
+                  <i class="fas fa-share-alt"></i> Bagikan
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="sticky-footer-bar">
+        <button class="share-button">
+          <i class="fas fa-share-alt"></i> Bagikan
+        </button>
+        <button class="donate-button-fixed" id="openDonationModal">
+          Donasi Sekarang
+        </button>
+      </footer>
+    </div>
+
+    <div class="modal-overlay" id="donationModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Lanjutkan Donasi</h3>
+          <button class="modal-close" id="closeModal">&times;</button>
+        </div>
+
+        <form id="modalDonationForm">
+          <div class="input-group">
+            <label for="modalAmount">Nominal Donasi (Minimal Rp 10.000)</label>
+            <input
+              type="number"
+              id="modalAmount"
+              name="amount"
+              placeholder="Contoh: 50000"
+              required
+            />
+          </div>
+
+          <div class="modal-preset-amounts">
+            <button type="button" data-amount="25000">Rp 25K</button>
+            <button type="button" data-amount="50000">Rp 50K</button>
+            <button type="button" data-amount="100000">Rp 100K</button>
+            <button type="button" data-amount="250000">Rp 250K</button>
+            <button type="button" data-amount="500000">Rp 500K</button>
+            <button type="button" data-amount="1000000">Rp 1 Jt</button>
+          </div>
+
+          <div class="input-group">
+            <label for="modalEmail">Email (Wajib untuk notifikasi)</label>
+            <input
+              type="email"
+              id="modalEmail"
+              name="email"
+              placeholder="email@contoh.com"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="modalName">Nama Donatur (Opsional)</label>
+            <input
+              type="text"
+              id="modalName"
+              name="name"
+              placeholder="Anonim"
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="modalComment">Komentar/Doa (Opsional)</label>
+            <textarea
+              id="modalComment"
+              name="comment"
+              rows="2"
+              placeholder="Semoga berkah..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="modal-donate-button">
+            Simulasikan Pembayaran
+          </button>
+          <p class="note">Semua proses di sini hanya simulasi front-end.</p>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
